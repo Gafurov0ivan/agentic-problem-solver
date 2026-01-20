@@ -1,0 +1,124 @@
+{
+  "description": "Safety settings for agentic workflow system",
+  "version": "1.0.0",
+
+  "fileAccess": {
+    "blockedPaths": [
+      "**/.env*",
+      "**/*secret*",
+      "**/*password*",
+      "**/*credential*",
+      "**/*token*",
+      "**/id_rsa*",
+      "**/*.pem",
+      "**/*.key",
+      "**/.aws/credentials",
+      "**/.gcp/credentials",
+      "**/.azure/credentials",
+      "**/secrets.yml",
+      "**/secrets.yaml",
+      "**/config/secrets/**",
+      "**/*.pfx",
+      "**/*.p12"
+    ],
+    "readOnlyPaths": [
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/vendor/**",
+      "**/.gradle/**",
+      "**/build/**",
+      "**/target/**",
+      "**/*.class",
+      "**/*.jar",
+      "**/*.war"
+    ]
+  },
+
+  "commandExecution": {
+    "requireConfirmation": [
+      "rm -rf",
+      "git push --force",
+      "git reset --hard",
+      "git clean -fd",
+      "docker rm",
+      "docker rmi",
+      "kubectl delete",
+      "terraform destroy",
+      "npm uninstall",
+      "brew uninstall",
+      "sudo",
+      "chmod 777"
+    ],
+    "blocked": [
+      ":(){ :|:& };:",
+      "dd if=/dev/random of=/dev/sda",
+      "mkfs",
+      "fdisk",
+      "> /dev/sda"
+    ]
+  },
+
+  "agenticWorkflow": {
+    "enforceTDD": true,
+    "testsAreSacred": true,
+    "maxPlanningIterations": 3,
+    "maxImplementationIterations": 20,
+    "qualityGatesRequired": true
+  },
+
+  "codeReview": {
+    "securityChecks": {
+      "sqlInjection": true,
+      "xss": true,
+      "secretsInCode": true,
+      "piiInLogs": true,
+      "resourceLeaks": true
+    },
+    "criticalIssuesBlockMerge": true
+  },
+
+  "testing": {
+    "requireTestsBeforeImplementation": true,
+    "minimumCoverage": 80,
+    "forbidChangingTestsToPass": true
+  },
+
+  "git": {
+    "autoCommit": false,
+    "branchNaming": "workflow/{phase}-{step}",
+    "commitMessageFormat": "[{step}] {message}",
+    "requireCleanWorkingDirectory": false
+  },
+
+  "artifacts": {
+    "outputDirectory": "docs/agentic",
+    "validateBeforeNextStep": true,
+    "templates": "docs/agentic/ARTIFACTS.md",
+    "requiredSections": {
+      "00_problem.md": ["Problem Statement", "Context", "Assumptions", "Edge Cases", "Recommendation"],
+      "01_requirements.md": ["Functional Requirements", "Non-Functional Requirements", "Acceptance Criteria", "Edge Cases"],
+      "02_architecture.md": ["System Context", "Proposed Architecture", "Alternatives", "Recommended Approach"],
+      "03_plan.md": ["Implementation Phases", "Task Breakdown", "Dependencies", "Risks"],
+      "04_api_contract.md": ["API Endpoints", "DTOs", "Service Interfaces", "Validation Rules"],
+      "05_test_plan.md": ["Test Strategy", "Integration Tests", "Unit Tests", "Test Coverage"],
+      "06_implementation_log.md": ["Implementation Decisions", "Files Created", "Challenges"],
+      "07_test_fixes.md": ["Test Failures", "Root Causes", "Fixes Applied"],
+      "08_refactor_log.md": ["Refactorings Applied", "Tests Still Pass"],
+      "09_code_review.md": ["Assessment", "Issues by Priority", "Recommendation"]
+    }
+  },
+
+  "notifications": {
+    "onQualityGateFailure": true,
+    "onTestFailure": false,
+    "onWorkflowComplete": true,
+    "onEscalationNeeded": true
+  },
+
+  "logging": {
+    "level": "INFO",
+    "logFile": "docs/agentic/workflow.log",
+    "includeTimestamps": true,
+    "logAgentActions": true
+  }
+}
